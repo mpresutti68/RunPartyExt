@@ -9,6 +9,7 @@
     <AssemblyName>RunPartyExt</AssemblyName>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <SimphonyDllPath Condition="'$(SimphonyDllPath)' == ''">C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers</SimphonyDllPath>
+    <SimphonyDeployPath Condition="'$(SimphonyDeployPath)' == ''">C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\RunParty</SimphonyDeployPath>
   </PropertyGroup>
 
   <!-- Shared JSON contracts live locally in Contracts/ for standalone single-DLL EMC deployment (Windows + Android) -->
@@ -32,5 +33,9 @@
       <Private>False</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="if not exist &quot;$(SimphonyDeployPath)&quot; mkdir &quot;$(SimphonyDeployPath)&quot;&#xD;&#xA;if exist &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot; attrib -R &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot;&#xD;&#xA;copy /Y &quot;$(TargetPath)&quot; &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot;&#xD;&#xA;attrib +R &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot;" />
+  </Target>
 
 </Project>
