@@ -31,22 +31,36 @@ namespace RunPartyExt
         }
 
         /// <summary>
-        /// Main EMC button entry point.
+        /// Main EMC button entry point (0 parameters, uses default keys "RunPartyMenus" and "RunPartyEvents").
         /// - If the current open check already has a RunParty event in Check Extension Data,
         ///   opens the course ordering flow directly.
         /// - Otherwise loads RunPartyMenus + RunPartyEvents from EMC, lets the operator select
         ///   an event, opens the check, posts (MenuItemCode x ParticipantsCount), and writes
         ///   course quantities into Check Extension Data.
-        /// Optional button argument format: "MenusKey;EventsKey" (defaults to "RunPartyMenus;RunPartyEvents").
         /// </summary>
         [ExtensibilityMethod]
-        public void OpenPartyEvent(string contentKeys)
+        public void OpenPartyEvent()
+        {
+            OpenPartyEventCore(null);
+        }
+
+        /// <summary>
+        /// Alternative EMC button entry point accepting custom content keys via button argument:
+        /// "MenusKey;EventsKey" (defaults to "RunPartyMenus;RunPartyEvents").
+        /// </summary>
+        [ExtensibilityMethod]
+        public void OpenPartyEventWithKeys(object contentKeys)
+        {
+            OpenPartyEventCore(contentKeys?.ToString());
+        }
+
+        private void OpenPartyEventCore(string contentKeys)
         {
             try
             {
                 if (OpsContext.CheckIsOpen && _stateService.HasEventState())
                 {
-                    OrderEventCourseItems(string.Empty);
+                    OrderEventCourseItems();
                     return;
                 }
 
@@ -123,7 +137,7 @@ namespace RunPartyExt
         /// tracked inside the open check's Extension Data.
         /// </summary>
         [ExtensibilityMethod]
-        public void OrderEventCourseItems(string unusedArg)
+        public void OrderEventCourseItems()
         {
             try
             {
@@ -213,7 +227,7 @@ namespace RunPartyExt
         /// and remaining quantities stored in the open check's Extension Data.
         /// </summary>
         [ExtensibilityMethod]
-        public void ShowEventSummary(string unusedArg)
+        public void ShowEventSummary()
         {
             try
             {

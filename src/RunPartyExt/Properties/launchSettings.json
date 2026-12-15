@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "Simphony ServiceHost": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Micros\\Simphony\\WebServer\\ServiceHost.exe",
+      "workingDirectory": "C:\\Micros\\Simphony\\WebServer"
+    }
+  }
+}

@@ -68,12 +68,12 @@ La build produce un'unica DLL (`src\RunPartyExt\bin\Release\net472\RunPartyExt.d
 
 ## Configurazione in Simphony EMC
 
-1. Crea una nuova **Extension Application** (es. `RunPartyExt`).
-2. Nella tab **Content**, carica manualmente:
-   - `RunPartyExt.dll` (tipo *DLL*, *Disk File Name* `RunPartyExt.dll`).
-   - **File #1** esportato da `RunPartyBO` con **Key** `RunPartyMenus` (tipo *Text / JSON*) — vedi `samples/RunPartyMenus.json`.
-   - **File #2** esportato da `RunPartyBO` con **Key** `RunPartyEvents` (tipo *Text / JSON*) — vedi `samples/RunPartyEvents.json`.
+1. Crea una nuova **Extension Application** (es. `RunPartyExt`) e nella tab **Content** carica `RunPartyExt.dll` (tipo *DLL*, *Disk File Name* `RunPartyExt.dll`).
+2. In **EMC → Setup → Visual → Content** (Content globale), carica i 2 file JSON esportati da `RunPartyBO`:
+   - **File #1** con nome **`RunPartyMenus`** (tipo *Text / JSON*) — vedi `samples/RunPartyMenus.json`.
+   - **File #2** con nome **`RunPartyEvents`** (tipo *Text / JSON*) — vedi `samples/RunPartyEvents.json`.
 3. In **Page Design**, aggiungi i pulsanti *Function → Extensibility → Run Extensibility App*:
-   - `OpenPartyEvent` *(argomento opzionale: `RunPartyMenus;RunPartyEvents` per usare chiavi EMC personalizzate)*
+   - `OpenPartyEvent` *(0 parametri, usa le chiavi predefinite `RunPartyMenus` e `RunPartyEvents`)*
+   - `OpenPartyEventWithKeys` *(opzionale, accetta l'argomento `ChiaveMenu;ChiaveEventi` per chiavi EMC personalizzate)*
    - `OrderEventCourseItems` *(opzionale, pulsante dedicato alla gestione portate e bevande)*
    - `ShowEventSummary` *(opzionale, per consultare note e residui)*
