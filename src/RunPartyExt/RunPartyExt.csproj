@@ -8,6 +8,7 @@
     <RootNamespace>RunPartyExt</RootNamespace>
     <AssemblyName>RunPartyExt</AssemblyName>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <VersionFile>$(MSBuildProjectDirectory)\version.txt</VersionFile>
     <SimphonyDllPath Condition="'$(SimphonyDllPath)' == ''">C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers</SimphonyDllPath>
     <SimphonyDeployPath Condition="'$(SimphonyDeployPath)' == ''">C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\RunParty</SimphonyDeployPath>
   </PropertyGroup>
@@ -33,6 +34,30 @@
       <Private>False</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="AutoIncrementVersion"
+          BeforeTargets="GetAssemblyVersion;GenerateAssemblyInfo"
+          Condition="'$(DesignTimeBuild)' != 'true' And '$(BuildingProject)' != 'false'">
+    <ReadLinesFromFile File="$(VersionFile)" Condition="Exists('$(VersionFile)')">
+      <Output TaskParameter="Lines" PropertyName="_CurrentVersionRaw" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <_CurrentVersion Condition="'$(_CurrentVersionRaw)' != ''">$(_CurrentVersionRaw.Trim())</_CurrentVersion>
+      <_CurrentVersion Condition="'$(_CurrentVersion)' == ''">1.0.0.0</_CurrentVersion>
+      <_VerMajor>$(_CurrentVersion.Split('.')[0])</_VerMajor>
+      <_VerMinor>$(_CurrentVersion.Split('.')[1])</_VerMinor>
+      <_VerBuild>$(_CurrentVersion.Split('.')[2])</_VerBuild>
+      <_VerRevision>$(_CurrentVersion.Split('.')[3])</_VerRevision>
+      <_NextRevision>$([MSBuild]::Add($(_VerRevision), 1))</_NextRevision>
+      <_NextVersion>$(_VerMajor).$(_VerMinor).$(_VerBuild).$(_NextRevision)</_NextVersion>
+      <VersionPrefix>$(_NextVersion)</VersionPrefix>
+      <Version>$(_NextVersion)</Version>
+      <AssemblyVersion>$(_NextVersion)</AssemblyVersion>
+      <FileVersion>$(_NextVersion)</FileVersion>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(VersionFile)" Lines="$(_NextVersion)" Overwrite="true" />
+    <Message Importance="High" Text="RunPartyExt version updated: $(_CurrentVersion) -> $(_NextVersion)" />
+  </Target>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="if not exist &quot;$(SimphonyDeployPath)&quot; mkdir &quot;$(SimphonyDeployPath)&quot;&#xD;&#xA;if exist &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot; attrib -R &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot;&#xD;&#xA;copy /Y &quot;$(TargetPath)&quot; &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot;&#xD;&#xA;attrib +R &quot;$(SimphonyDeployPath)\$(TargetFileName)&quot;" />
