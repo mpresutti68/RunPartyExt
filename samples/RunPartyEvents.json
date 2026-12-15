@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-15T21:41:00Z",
+  "events": [
+    {
+      "eventDate": "2026-12-16",
+      "description": "Compleanno Rossi",
+      "tavolo": 1000,
+      "menuNumber": 1,
+      "participantsCount": 15,
+      "kitchenCourses": [
+        {
+          "courseName": "Piatto Principale",
+          "items": [
+            { "itemCode": 15000004, "quantity": 5 },
+            { "itemCode": 15000005, "quantity": 5 },
+            { "itemCode": 15000001, "quantity": 5 }
+          ]
+        },
+        {
+          "courseName": "Contorni",
+          "items": [
+            { "itemCode": 12500001, "quantity": 8 },
+            { "itemCode": 12500003, "quantity": 2 }
+          ]
+        },
+        {
+          "courseName": "Dessert",
+          "items": [
+            { "itemCode": 13000002, "quantity": 10 }
+          ]
+        }
+      ],
+      "bevande": [
+        { "itemCode": 20000001, "quantity": 3 },
+        { "itemCode": 20000003, "quantity": 3 },
+        { "itemCode": 20000004, "quantity": 3 },
+        { "itemCode": 20000007, "quantity": 1 }
+      ],
+      "notes": ""
+    }
+  ]
+}

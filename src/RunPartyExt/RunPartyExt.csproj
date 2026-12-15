@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <RootNamespace>RunPartyExt</RootNamespace>
+    <AssemblyName>RunPartyExt</AssemblyName>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <SimphonyDllPath Condition="'$(SimphonyDllPath)' == ''">C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers</SimphonyDllPath>
+  </PropertyGroup>
+
+  <!-- Shared JSON contracts live locally in Contracts/ for standalone single-DLL EMC deployment (Windows + Android) -->
+
+  <!-- Simphony 19.8+ / 19.9.4 runtime assemblies (Private=False so only RunPartyExt.dll is emitted to bin) -->
+  <ItemGroup>
+    <Reference Include="Ops">
+      <HintPath>$(SimphonyDllPath)\Ops.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PosCore">
+      <HintPath>$(SimphonyDllPath)\PosCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PosCommonClasses">
+      <HintPath>$(SimphonyDllPath)\PosCommonClasses.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(SimphonyDllPath)\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-15T21:20:00Z",
+  "menus": [
+    {
+      "menuNumber": 1,
+      "name": "Menù di Compleanno",
+      "menuItemCode": 4000001,
+      "kitchenCourses": [
+        {
+          "name": "Piatto Principale",
+          "itemCodes": [
+            15000001,
+            15000002,
+            15000003,
+            15000004,
+            15000005,
+            10500001,
+            11000001,
+            11000002
+          ]
+        },
+        {
+          "name": "Contorni",
+          "itemCodes": [
+            12500001,
+            12500002,
+            12500003
+          ]
+        },
+        {
+          "name": "Dessert",
+          "itemCodes": [
+            13000001,
+            13000002,
+            13000003
+          ]
+        }
+      ],
+      "bevande": [
+        20000001,
+        20000002,
+        20000003,
+        20000004,
+        20000005,
+        20000006,
+        20000007
+      ]
+    }
+  ]
+}
